@@ -11,11 +11,12 @@ public class StopWatch {
     }
 
     public int getMinutes() {
-        return minutes;
+        return minutes % 60 ;
     }
 
     public int getHours() {
-        return 0;
+
+        return this.minutes/60;
     }
     public int getDays() {
         return 0;
