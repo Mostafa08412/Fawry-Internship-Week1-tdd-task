@@ -1,6 +1,6 @@
 public class StopWatch {
 
-    static int DAILY_WORKING_HOURS = 8;
+    static int DAILY_WORKING_HOURS = 24;
     int minutes ;
 
     public void Record(int minutes) {
@@ -15,11 +15,13 @@ public class StopWatch {
     }
 
     public int getHours() {
-
-        return this.minutes/60;
+        int totalHours = this.minutes/60;
+        return totalHours % DAILY_WORKING_HOURS;
     }
     public int getDays() {
-        return 0;
+
+        int totalHours = this.minutes/60;
+        return totalHours / DAILY_WORKING_HOURS;
     }
 
 }
