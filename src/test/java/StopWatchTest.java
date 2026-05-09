@@ -1,5 +1,6 @@
 
 import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class StopWatchTest {
@@ -7,12 +8,15 @@ public class StopWatchTest {
 
     StopWatch stopWatch;
 
+    @BeforeEach
+    void setup () {
+        stopWatch = new StopWatch();
 
+    }
 
     @Test
     void GivenValidMinutesInputWhenRecordThenMinutesIncremented(){
 
-        stopWatch = new StopWatch();
 
 
         stopWatch.Record(10);
@@ -24,9 +28,6 @@ public class StopWatchTest {
 
     @Test
     void GivenNegativeMinutesInputWhenRecordThenMinutesNotAffected(){
-
-        stopWatch = new StopWatch();
-
 
         stopWatch.Record(10);
 
@@ -40,9 +41,6 @@ public class StopWatchTest {
     @Test
     void Given60MinutesWhenRecordThenHoursIncrementedByOne(){
 
-        stopWatch = new StopWatch();
-
-
         stopWatch.Record(60);
 
 
@@ -55,7 +53,6 @@ public class StopWatchTest {
     @Test
     void Given1440MinutesWhenRecordThenDaysIncrementedByOne(){
         // 1440 minutes = 24 hours = 1 Working Day
-        stopWatch = new StopWatch();
 
         stopWatch.Record(1440);
 
@@ -67,7 +64,6 @@ public class StopWatchTest {
     @Test
     void GivenComplexInputWhenRecordThenReturnCorrectDaysHoursMinutes() {
 
-        stopWatch = new StopWatch();
         // 1500 minutes = 25 hours = 1 Day, 1 Hor, 0 Minutes
         stopWatch.Record(1500);
         Assertions.assertThat(stopWatch.getDays()).isEqualTo(1);
