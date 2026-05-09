@@ -64,6 +64,17 @@ public class StopWatchTest {
         Assertions.assertThat(stopWatch.getMinutes()).isEqualTo(0);
     }
 
+    @Test
+    void GivenComplexInputWhenRecordThenReturnCorrectDaysHoursMinutes() {
+
+        stopWatch = new StopWatch();
+        // 1500 minutes = 25 hours = 1 Day, 1 Hor, 0 Minutes
+        stopWatch.Record(1500);
+        Assertions.assertThat(stopWatch.getDays()).isEqualTo(1);
+        Assertions.assertThat(stopWatch.getHours()).isEqualTo(1);
+        Assertions.assertThat(stopWatch.getMinutes()).isEqualTo(0);
+    }
+
 
 
 
