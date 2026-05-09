@@ -37,6 +37,20 @@ public class StopWatchTest {
 
     }
 
+    @Test
+    void Given60MinutesWhenRecordThenHoursIncrementedByOne(){
+
+        stopWatch = new StopWatch();
+
+
+        stopWatch.Record(60);
+
+
+        Assertions.assertThat(stopWatch.getMinutes()).isEqualTo(0);
+        Assertions.assertThat(stopWatch.getHours()).isEqualTo(1);
+
+    }
+
 
 
 
