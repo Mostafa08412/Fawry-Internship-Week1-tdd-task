@@ -5,11 +5,13 @@ public class StopWatch {
 
     public void Record(int minutes) {
 
+        if(minutes<0) return;
+
         this.minutes+=minutes;
     }
 
     public int getMinutes() {
-        return 0;
+        return minutes;
     }
 
     public int getHours() {
