@@ -1,0 +1,32 @@
+
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class StopWatchTest {
+
+
+    StopWatch stopWatch;
+
+
+
+    @Test
+    void GivenValidMinutesInputWhenRecordThenMinutesIncremented(){
+
+        stopWatch = new StopWatch();
+
+
+        stopWatch.Record(10);
+
+
+        Assertions.assertThat(stopWatch.getMinutes()).isEqualTo(10);
+
+    }
+
+
+
+
+
+
+
+
+}
