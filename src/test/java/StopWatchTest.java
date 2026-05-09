@@ -52,7 +52,17 @@ public class StopWatchTest {
     }
 
 
+    @Test
+    void Given1440MinutesWhenRecordThenDaysIncrementedByOne(){
+        // 1440 minutes = 24 hours = 1 Working Day
+        stopWatch = new StopWatch();
 
+        stopWatch.Record(1440);
+
+        Assertions.assertThat(stopWatch.getDays()).isEqualTo(1);
+        Assertions.assertThat(stopWatch.getHours()).isEqualTo(0);
+        Assertions.assertThat(stopWatch.getMinutes()).isEqualTo(0);
+    }
 
 
 
