@@ -4,6 +4,7 @@ public class StopWatch {
     int minutes ;
 
     public void Record(int minutes) {
+
         this.minutes+=minutes;
     }
 

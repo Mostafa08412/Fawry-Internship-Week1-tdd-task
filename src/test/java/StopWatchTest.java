@@ -22,6 +22,21 @@ public class StopWatchTest {
 
     }
 
+    @Test
+    void GivenNegativeMinutesInputWhenRecordThenMinutesNotAffected(){
+
+        stopWatch = new StopWatch();
+
+
+        stopWatch.Record(10);
+
+        stopWatch.Record(-10);
+
+
+        Assertions.assertThat(stopWatch.getMinutes()).isEqualTo(10);
+
+    }
+
 
 
 
